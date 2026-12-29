@@ -12,7 +12,7 @@ jobs:
   scan:
     permissions:
       contents: read
-    uses: izam-mohammed/.github/.github/workflows/security-scan.yml@5b01d909381560ee2c79fe5846b38c3bf0c41fb9 # main
+    uses: izam-mohammed/.github/.github/workflows/security-scan.yml@e7aca41e600169a8cf0eced4c0dffdf1962d38d3 # main
     with:
       ecosystem: python
 
