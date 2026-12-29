@@ -2,7 +2,7 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="assets/banner-light.svg">
-    <img src="assets/banner-light.svg" alt="Flat-pack assembly instructions for every new repo: 1, gh repo create --template. 2, change two lines, not three. 3, try to commit a key and it screams. 4, go break somethin'." width="100%">
+    <img src="assets/banner-light.svg" alt="Flat-pack assembly instructions for every new repo: 1, gh repo create --template. 2, change two things, not three. 3, try to commit a key and it screams. 4, go break somethin'." width="100%">
   </picture>
 </p>
 
@@ -15,7 +15,8 @@ break things.
 
 | file | what it actually does |
 |---|---|
-| `.github/workflows/security.yml` | yells at you before GitHub does |
+| `.github/workflows/release.yml` | tag a version, get scanned, *then* get a release. in that order |
+| `.github/workflows/security.yml` | the same scan, by hand, for when you get nervous |
 | `.github/dependabot.yml` | opens PRs you'll ignore for three weeks, then merge in a panic |
 | `.pre-commit-config.yaml` | catches the AWS key you were *definitely* not about to commit |
 | `.gitignore` | `.env` lives here now. no exceptions. we've been through this |
@@ -29,21 +30,23 @@ gh repo create izam-mohammed/<name> --private --template izam-mohammed/repo-temp
 
 then change exactly two things, or the scanners go lookin' for the wrong stuff:
 
-1. `ecosystem` in `.github/workflows/security.yml` → `python` | `node` | `go` | `shell`
+1. `ecosystem` in `.github/workflows/security.yml` and `.github/workflows/release.yml` (same value in both) → `python` | `node` | `go` | `shell`
 2. uncomment the language block in `.github/dependabot.yml` and set its `package-ecosystem` → `uv` | `npm` | `pip` | `gomod`
 
 that's it. go break somethin'.
 
 ## the gate
 
+Runs when you push a version tag (`v0.1.0`), before the release exists. PRs are left alone.
+
 | stage | tool | mood |
 |---|---|---|
-| secrets | gitleaks | **blocks the merge.** non-negotiable |
+| secrets | gitleaks | **blocks the release.** non-negotiable |
 | dependencies | osv-scanner, govulncheck | disappointed, but lets you through |
 | code | semgrep | mildly concerned |
 | workflows | zizmor | surprisingly good at its job |
 
-Only the first one stops you. The rest leave a comment on the PR and let you live with yourself.
+Only the first one stops you. The rest write it down on the run's page and let you live with yourself.
 Tighten one by droppin' its `|| true` in [`izam-mohammed/.github`](https://github.com/izam-mohammed/.github)
 once the backlog stops bein' embarrassing.
 
