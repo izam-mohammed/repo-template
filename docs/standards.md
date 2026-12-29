@@ -40,6 +40,13 @@ from it passes its own check in each language: that test is planned in
 - Two values must be edited by hand after creation today: `ecosystem` in
   `.github/workflows/security.yml` and `release.yml`, and
   `package-ecosystem` in `.github/dependabot.yml` (`README.md`).
+- The runner is not edited by hand. Both workflows ask for the laptop
+  (`self-hosted, linux, izam-linux`) only when the repository is private and
+  belongs to `izam-mohammed`, and for `ubuntu-latest` in every other case, a
+  missing field included. A public repository must never use the laptop:
+  anyone who opens a pull request could run code on it.
+- A private repository needs its laptop runner before the first tag:
+  `ghrunner add <name>`, from the owner's dotfiles.
 
 ## Conventions
 
@@ -53,9 +60,13 @@ from it passes its own check in each language: that test is planned in
 `.github/workflows/release.yml` calls the shared gate when a `v*` tag is
 pushed, and creates the GitHub release if the gate passes.
 `.github/workflows/security.yml` runs the same gate by hand. Nothing runs on
-a pull request. No lint or test job.
+a pull request. No lint or test job. This repository is public, so its own
+runs are on `ubuntu-latest`.
 
 ## Decided
 
 - The shared gate over a local copy of it (`6afe3ec`).
+- The runner follows the repository's visibility and owner, over a value set
+  by hand (29/12/2026): GitHub refuses hosted jobs on the owner's private
+  repositories.
 - ruff in pre-commit as the Python default (`6afe3ec`).

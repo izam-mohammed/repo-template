@@ -17,5 +17,7 @@ jobs:
       ecosystem: python
       # A public repo that publishes a package also sets its CodeQL languages:
       # codeql-languages: '["python","actions"]'
-      # A private repo runs on the laptop runner, GitHub's own is refused there:
-      # runs-on: '["self-hosted","linux","izam-linux"]'
+      # Nothing to set: a private repo of izam-mohammed runs on the laptop, any
+      # other on GitHub's own runner. A public one never uses the laptop, since
+      # a pull request there could run code on it.
+      runs-on: ${{ github.event.repository.private && github.repository_owner == 'izam-mohammed' && '["self-hosted","linux","izam-linux"]' || '"ubuntu-latest"' }}

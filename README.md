@@ -33,6 +33,17 @@ then change exactly two things, or the scanners go lookin' for the wrong stuff:
 1. `ecosystem` in `.github/workflows/security.yml` and `.github/workflows/release.yml` (same value in both) → `python` | `node` | `go` | `shell`
 2. uncomment the language block in `.github/dependabot.yml` and set its `package-ecosystem` → `uv` | `npm` | `pip` | `gomod`
 
+private repo? one more thing, once, before the first version tag:
+
+```bash
+ghrunner add <name>
+```
+
+GitHub won't run jobs for my private repos, so my laptop does. `ghrunner` is mine and lives in my
+dotfiles. The workflows pick the runner by themselves: the laptop for a private repo of mine,
+GitHub's own for everything else, your copy included. A public repo never gets the laptop, because
+anyone who opens a PR there could run code on it.
+
 that's it. go break somethin'.
 
 ## the gate
