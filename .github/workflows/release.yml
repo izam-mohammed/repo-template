@@ -14,7 +14,13 @@ jobs:
       contents: read
     uses: izam-mohammed/.github/.github/workflows/security-scan.yml@e7aca41e600169a8cf0eced4c0dffdf1962d38d3 # main
     with:
+      # The same values as in security.yml
       ecosystem: python
+      # A public repo that publishes a package also sets its CodeQL languages:
+      # codeql-languages: '["python","actions"]'
+      # A private repo runs on the laptop runner, GitHub's own is refused there.
+      # Set this, and `runs-on` of the release job below to the same labels:
+      # runs-on: '["self-hosted","linux","izam-linux"]'
 
   release:
     needs: scan

@@ -15,3 +15,7 @@ jobs:
     with:
       # python | node | go | shell, pick the one matching this repo
       ecosystem: python
+      # A public repo that publishes a package also sets its CodeQL languages:
+      # codeql-languages: '["python","actions"]'
+      # A private repo runs on the laptop runner, GitHub's own is refused there:
+      # runs-on: '["self-hosted","linux","izam-linux"]'

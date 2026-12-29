@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" width="1200" height="400" role="img" aria-labelledby="t d">
   <title id="t">repo-template</title>
-  <desc id="d">Flat-pack assembly instructions for REPOTEMPLÄT, every new repo, flat-packed. Step 1: one box, gh repo create --template. Step 2: a sheet with exactly two lines highlighted, change 2 lines, not 3. Step 3: a person tries to put a key in the box, a bell rings, crossed out: it screams, good. Step 4: the same person swings a hammer at some broken pieces, ticked: go break somethin'.</desc>
+  <desc id="d">Flat-pack assembly instructions for REPOTEMPLÄT, every new repo, flat-packed. Step 1: one box, gh repo create --template. Step 2: a sheet with exactly two lines highlighted, change 2 things, not 3. Step 3: a person tries to put a key in the box, a bell rings, crossed out: it screams, good. Step 4: the same person swings a hammer at some broken pieces, ticked: go break somethin'.</desc>
 
   <defs>
     <!-- the instruction-manual person, feet at 0,0, no arms (arms vary by step) -->
@@ -68,7 +68,7 @@
     <rect x="78" y="-8" width="12" height="16" fill="#ffffff"/>
     <polygon points="0,-8 -18,0 0,8" fill="#f4e0bd"/>
   </g>
-  <text x="460" y="348" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="15" fill="#1f2328">2 lines. not 3.</text>
+  <text x="460" y="348" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="15" fill="#1f2328">2 things. not 3.</text>
 
   <!-- 3: the key goes in, the alarm goes off -->
   <use href="#guy" transform="translate(668 318)"/>

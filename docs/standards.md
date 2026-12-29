@@ -12,7 +12,7 @@ is new.
 | What | Version | Pinned in |
 | --- | --- | --- |
 | pre-commit hooks | gitleaks v8.30.1, pre-commit-hooks v6.0.0, ruff-pre-commit v0.16.3 | `.pre-commit-config.yaml` |
-| Shared security gate | `izam-mohammed/.github` at `ce1b7cc` | `.github/workflows/security.yml` |
+| Shared security gate | `izam-mohammed/.github`, by commit SHA | `.github/workflows/security.yml` and `release.yml` |
 
 ## Checks
 
@@ -21,7 +21,7 @@ is new.
 | Secret scan (local) | gitleaks via pre-commit | `.pre-commit-config.yaml` | `pre-commit run --all-files` | no findings |
 | Hygiene (local) | pre-commit-hooks | `.pre-commit-config.yaml` | `pre-commit run --all-files` | no findings |
 | Python lint and format (for repos made from it) | ruff via pre-commit | `.pre-commit-config.yaml` | `pre-commit run --all-files` | no findings (no Python files here) |
-| Security gate (PR and weekly) | gitleaks (blocking), osv-scanner, semgrep, zizmor (reporting) | `.github/workflows/security.yml` | runs in CI | stage 1 green; last scheduled run green on 19/10/2026 |
+| Security gate (release and by hand) | gitleaks (blocking), osv-scanner, semgrep, zizmor (reporting) | `.github/workflows/release.yml`, `security.yml` | push a `v*` tag, or `gh workflow run security.yml` | stage 1 green; last run by hand green on 29/12/2026 |
 | Workflow security | zizmor | none | `zizmor .github/workflows` (by hand) | 0 findings, 1 suppressed, zizmor 1.31.1 on 22/10/2026 |
 | Updates | Dependabot | `.github/dependabot.yml` | weekly | the `uv` job fails here ("No files found in /", run of 15/10/2026), as the template has no `uv.lock` |
 
@@ -38,8 +38,8 @@ from it passes its own check in each language: that test is planned in
   repository, so anything added must be right for the new repository, or
   removed by its setup step.
 - Two values must be edited by hand after creation today: `ecosystem` in
-  `.github/workflows/security.yml` and `package-ecosystem` in
-  `.github/dependabot.yml` (`README.md`).
+  `.github/workflows/security.yml` and `release.yml`, and
+  `package-ecosystem` in `.github/dependabot.yml` (`README.md`).
 
 ## Conventions
 
@@ -50,8 +50,10 @@ from it passes its own check in each language: that test is planned in
 
 ## CI
 
-`.github/workflows/security.yml` calls the shared gate on every pull
-request and weekly (Monday 03:17 UTC). No lint or test job.
+`.github/workflows/release.yml` calls the shared gate when a `v*` tag is
+pushed, and creates the GitHub release if the gate passes.
+`.github/workflows/security.yml` runs the same gate by hand. Nothing runs on
+a pull request. No lint or test job.
 
 ## Decided
 
