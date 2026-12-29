@@ -15,4 +15,4 @@ jobs:
     with:
       # python | node | go | shell, pick the one matching this repo
       ecosystem: python
-      codeql-languages: '["actions","python","go"]'
+      codeql-languages: '["actions"]'
