@@ -19,11 +19,3 @@ jobs:
       # codeql-languages: '["python","actions"]'
       # A private repo runs on the laptop runner, GitHub's own is refused there:
       # runs-on: '["self-hosted","linux","izam-linux"]'
-      codeql-languages: '["go"]'
-
-  after:
-    needs: scan
-    runs-on: ubuntu-latest
-    timeout-minutes: 2
-    steps:
-      - run: echo "a job that needs the scan ran"
